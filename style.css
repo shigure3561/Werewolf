@@ -14,3 +14,12 @@
 .privacy-footer a:hover {
     text-decoration: underline;
 }
+/* 広告表示エリア */
+.ad-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px auto 20px;
+    padding: 15px 0;
+    max-width: 100%;
+}
