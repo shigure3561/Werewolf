@@ -11,10 +11,14 @@ const card=x=>`<div class="card">${x}</div>`;
 const btn=(label,fn,cls='')=>`<button class="${cls}" data-action="${fn}">${escapeHtml(label)}</button>`;
 const notice=t=>card(`<p class="center">${escapeHtml(t)}</p>`);
 function persist(){if(s)localStorage.setItem(KEY,JSON.stringify(s));}
-function render(body){
+function render(body) {
     app.innerHTML = body + `
         <footer class="privacy-footer">
-            <a href="privacy.html" target="_blank" rel="noopener noreferrer">
+            <a
+                href="https://shigure3561.github.io/Privacy-Policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
                 プライバシーポリシー
             </a>
         </footer>
