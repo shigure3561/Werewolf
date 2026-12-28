@@ -28,7 +28,6 @@ function render(body) {
         b.addEventListener('click', () => actions[b.dataset.action]?.())
     );
 }
-<!-- 広告ここまで -->
 function roster(){return s.players.map(p=>`${escapeHtml(p)}：${s.status[p]==='alive'?'生存':s.status[p]==='killed'?'襲撃':'追放'}`).join('<br>');}
 function footer(){return card(`<details><summary>参加者一覧</summary><p>${roster()}</p></details><small>進行状況は自動保存されます。役職が見える画面では他の人に渡さないでください。</small>`);}
 function saveRender(body){persist();render(body+footer());}
