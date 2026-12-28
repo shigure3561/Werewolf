@@ -11,7 +11,19 @@ const card=x=>`<div class="card">${x}</div>`;
 const btn=(label,fn,cls='')=>`<button class="${cls}" data-action="${fn}">${escapeHtml(label)}</button>`;
 const notice=t=>card(`<p class="center">${escapeHtml(t)}</p>`);
 function persist(){if(s)localStorage.setItem(KEY,JSON.stringify(s));}
-function render(body){app.innerHTML=body;app.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>actions[b.dataset.action]?.()));}
+function render(body){
+    app.innerHTML = body + `
+        <footer class="privacy-footer">
+            <a href="privacy.html" target="_blank" rel="noopener noreferrer">
+                プライバシーポリシー
+            </a>
+        </footer>
+    `;
+
+    app.querySelectorAll('[data-action]').forEach(b =>
+        b.addEventListener('click', () => actions[b.dataset.action]?.())
+    );
+}
 function roster(){return s.players.map(p=>`${escapeHtml(p)}：${s.status[p]==='alive'?'生存':s.status[p]==='killed'?'襲撃':'追放'}`).join('<br>');}
 function footer(){return card(`<details><summary>参加者一覧</summary><p>${roster()}</p></details><small>進行状況は自動保存されます。役職が見える画面では他の人に渡さないでください。</small>`);}
 function saveRender(body){persist();render(body+footer());}
