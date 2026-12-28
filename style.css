@@ -8,9 +8,6 @@
 </head>
 
 <body>
-<!-- admax -->
-<script src="https://adm.shinobi.jp/s/092dd4116e949615295524ebeb7c8377"></script>
-<!-- admax -->
 
     <!-- 人狼ゲーム -->
     <main id="app"></main>
@@ -20,6 +17,10 @@
         <script src="https://adm.shinobi.jp/s/24c5bc042d427a741054b26367b089c6"></script>
     </div>
     <!-- 広告ここまで -->
+
+<!-- admax -->
+<script src="https://adm.shinobi.jp/s/092dd4116e949615295524ebeb7c8377"></script>
+<!-- admax -->
 
     <!-- ゲームプログラム -->
     <script src="game.js"></script>
